@@ -1,7 +1,3 @@
-
-select user_id  buyer_id ,join_date,count(order_date)orders_in_2019 
-from users
-left join Orders
-on user_id=buyer_id
-and year(order_date)=2019
-group by 1,2
+select u.user_id as buyer_id, u.join_date, count(o.order_id) as orders_in_2019
+from users u LEFT JOIN orders o on u.user_id = o.buyer_id and YEAR(o.order_date)=2019
+group by u.user_id;
